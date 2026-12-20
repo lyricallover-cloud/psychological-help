@@ -25,4 +25,4 @@ cards.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)ope
 document.querySelector('#back').onclick=document.querySelector('#close').onclick=()=>dialog.close();
 document.querySelector('#prev').onclick=()=>openMood((current+7)%8);
 document.querySelector('#next').onclick=()=>openMood((current+1)%8);
-document.querySelector('#clear').onclick=()=>{counts.fill(0);save()};renderStats();
+renderStats();
