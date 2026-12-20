@@ -23,6 +23,4 @@ cards.innerHTML=moods.map((m,i)=>`<button class="card" style="--bg:${m[2]}" data
 function openMood(i){current=i;counts[i]++;save();const m=moods[i];document.querySelector('#detailbody').innerHTML=`<div class="detailgrid"><div class="bigface" style="--bg:${m[2]}"><small>♡ Твоё настроение</small><h2>${m[4]}</h2>${face(i)}</div><div><h2>${m[4]}</h2><p>${m[5]}</p><div class="tips"><h3>✧ Попробуй сегодня</h3><ul>${m[6].map(t=>'<li>'+t+'</li>').join('')}</ul></div><p><small>Если переживания долго мешают жить, обратись к специалисту.</small></p></div></div>`;if(!dialog.open)dialog.showModal()}
 cards.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openMood(Number(b.dataset.i))});
 document.querySelector('#back').onclick=document.querySelector('#close').onclick=()=>dialog.close();
-document.querySelector('#prev').onclick=()=>openMood((current+7)%8);
-document.querySelector('#next').onclick=()=>openMood((current+1)%8);
 renderStats();
